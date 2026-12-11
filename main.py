@@ -95,6 +95,20 @@ def 분석하고_출력하기(남김, 설정):
 
 
 
+def 집계결과_저장하기(남김, 파일명):
+    """분류별 합계, 건수, 최댓값을 CSV 파일로 저장한다."""
+    묶음 = 묶기(남김)
+
+    with open(파일명, "w", encoding="utf-8-sig", newline="") as 파일:
+        작성기 = csv.writer(파일)
+        작성기.writerow(["분류", "합계", "건수", "최댓값"])
+
+        for 분류, 값들 in 묶음.items():
+            작성기.writerow([분류, 값들[0], 값들[1], 값들[2]])
+
+    print()
+    print("집계 결과를 %s에 저장했습니다." % 파일명)
+
 
 def main():
     설정 = config.설정()
@@ -110,7 +124,7 @@ def main():
         " · ".join("%s %d" % (k, v) for k, v in 버림.items())))
 
     분석하고_출력하기(남김, 설정)
-
+    집계결과_저장하기(남김, "집계결과.csv")
 
 if __name__ == "__main__":
     main()
